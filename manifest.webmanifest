@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "name": "Mu Insight",
+  "short_name": "Mu Insight",
+  "lang": "ko",
+  "display": "standalone",
+  "description": "지역별 ETF·ETN에 영향을 주는 뉴스와 종목별 가격 전망을 확인하세요. 상승·하락 확률, 예상 가격 범위와 과거 검증 결과를 함께 제공합니다.",
+  "theme_color": "#0c1319",
+  "background_color": "#0c1319",
+  "icons": [
+    {
+      "src": "icons/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

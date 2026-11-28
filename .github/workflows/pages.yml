@@ -7,6 +7,10 @@ on:
       - index.html
       - research.html
       - feed/**
+      - icons/**
+      - manifest.webmanifest
+      - sitemap.xml
+      - llms.txt
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -36,9 +40,8 @@ jobs:
         run: |
           test -f index.html && test ! -L index.html
           mkdir _site
-          cp index.html _site/index.html
-          if test -f research.html; then cp research.html _site/; fi
-          if test -d feed; then cp -r feed _site/; fi
+          cp index.html research.html manifest.webmanifest sitemap.xml llms.txt _site/
+          cp -r feed icons _site/
       - name: Upload the website artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
