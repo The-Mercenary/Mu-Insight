@@ -142,8 +142,8 @@ tbody tr:last-child td { border-bottom: 0; }
 }
 .jump { margin-top: 16px; }
 </style></head><body><main>
-<header class="page"><h1>Mu Insight</h1><p class="updated">공개 스냅샷 · 2026-11-29 13:00 KST</p></header>
-<div class="jump"><a href="index.html">뉴스 데스크</a><a href="#public-markets">종목별 ETF 전망</a><a href="#five-year">5년 전망</a><a href="#validation">30일·90일 모델 검증</a><a href="#nasdaq-paths">나스닥100 경로 검증</a><a href="#inverse-paths">SH·EWV 경로 검증</a><a href="#news-backtest">뉴스 백테스트와 실전 비교</a></div>
+<header class="page"><h1>Mu Insight</h1><p class="updated">공개 스냅샷 · 2026-11-29 17:16 KST</p></header>
+<div class="jump"><a href="index.html">뉴스 데스크</a><a href="#public-markets">종목별 ETF 전망</a><a href="#five-year">5년 전망</a><a href="#validation">30일·90일 모델 검증</a><a href="#nasdaq-paths">나스닥100 경로 검증</a><a href="#inverse-paths">SH·EWV 경로 검증</a><a href="#news-backtest">뉴스 백테스트와 실전 비교</a><button type="button" id="mu-analytics-settings" aria-controls="mu-analytics" aria-expanded="false">통계 설정</button></div>
 <section id="public-markets"><div class="heading"><h2>종목별 ETF 전망</h2></div>
 <p class="aux">29개 종목의 과거 시세와 발행된 전망을 비교합니다. 종목을 열어 최대 5년 범위의 차트를 확인할 수 있습니다.</p>
 <div class="local-chart-file"><label for="market-local-report">과거와 미래를 한 차트로 보기</label>
@@ -516,5 +516,154 @@ tbody tr:last-child td { border-bottom: 0; }
   });
   addEventListener("hashchange", () => reveal(location.hash));
   reveal(location.hash);
+})();
+</script><style>
+#mu-analytics-settings{font:inherit;font-size:.75rem;color:inherit;border:1px solid #657785;border-radius:6px;
+  padding:.22rem .45rem;background:transparent;cursor:pointer;white-space:nowrap}
+#mu-analytics[hidden]{display:none}
+#mu-analytics{position:fixed;z-index:10;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));
+  width:min(27rem,calc(100% - 2rem));box-sizing:border-box;border:1px solid #536b7b;border-radius:12px;
+  padding:1rem;background:#14212b;color:#edf3f6;box-shadow:0 5px 24px #0006}
+#mu-analytics h2{font:700 1rem/1.4 system-ui;margin:0 0 .35rem;color:inherit}
+#mu-analytics p{font:400 .86rem/1.6 system-ui;margin:0 0 .75rem;color:inherit}
+#mu-analytics .choices{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+#mu-analytics button{font:inherit;font-size:.83rem;color:inherit;background:transparent;cursor:pointer;
+  border:1px solid #79909d;border-radius:5px;padding:.45rem .75rem}
+#mu-analytics [data-choice="allow"]{background:#2ad2c6;color:#092027;border-color:#2ad2c6;font-weight:700}
+</style>
+<aside id="mu-analytics" data-measurement-id="G-B6VKHXM8E6" hidden aria-labelledby="mu-analytics-title">
+  <h2 id="mu-analytics-title">방문 통계</h2>
+  <p>허용하면 Google Analytics로 방문 출처, 페이지 조회, 선택한 지역과 ETF를 집계합니다. 이 브라우저에 선택을 저장하며 통계 설정에서 바꿀 수 있습니다.</p>
+  <div class="choices"><button type="button" data-choice="deny">거부</button><button type="button" data-choice="allow">허용</button></div>
+</aside>
+<script>(() => {
+  "use strict";
+
+  const panel = document.getElementById("mu-analytics");
+  const settings = document.getElementById("mu-analytics-settings");
+  const measurementId = panel.dataset.measurementId;
+  const canonical = new URL(document.querySelector('link[rel="canonical"]').href);
+  const cookiePath = new URL(".", canonical).pathname;
+  if (location.origin !== canonical.origin || !location.pathname.startsWith(cookiePath)) return;
+
+  const preferenceKey = "mu-insight:analytics-v1";
+  const disabledFlag = "ga-disable-" + measurementId;
+  const cookiePrefix = "mu_insight";
+  const pageTitle = document.title;
+  const campaignParams = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"];
+  const query = new URL(location.href).searchParams;
+  for (const key of campaignParams) {
+    const value = query.get(key);
+    if (value && /^[\p{L}\p{N}_. -]{1,80}$/u.test(value)) canonical.searchParams.set(key, value);
+  }
+  const pageLocation = canonical.href;
+  const pageReferrer = document.referrer ? new URL(document.referrer).origin + "/" : "";
+  let allowed = false;
+  let installed = false;
+  let countedPage = false;
+  let selectedEtf;
+
+  function showPreferences(visible) {
+    panel.hidden = !visible;
+    settings.setAttribute("aria-expanded", String(visible));
+  }
+
+  function installTag() {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+    window.gtag("js", new Date());
+    window.gtag("config", measurementId, {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_prefix: cookiePrefix,
+      cookie_domain: location.hostname,
+      cookie_path: cookiePath,
+      page_title: pageTitle,
+      page_location: pageLocation,
+      page_referrer: pageReferrer,
+    });
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+    document.head.append(tag);
+    installed = true;
+  }
+
+  function event(name, parameters = {}) {
+    window.gtag("event", name, {
+      page_title: pageTitle,
+      page_location: pageLocation,
+      page_referrer: pageReferrer,
+      ...parameters,
+    });
+  }
+
+  function setAllowed(value) {
+    const previouslyAllowed = allowed;
+    allowed = value;
+    window[disabledFlag] = !allowed;
+    if (!allowed) {
+      if (!previouslyAllowed) return;
+      for (const entry of document.cookie.split(";")) {
+        const name = entry.split("=", 1)[0].trim();
+        if (name.startsWith(cookiePrefix + "_ga")) {
+          document.cookie = name + "=; Max-Age=0; Secure; Path=" + cookiePath + "; Domain=" + location.hostname;
+          document.cookie = name + "=; Max-Age=0; Secure; Path=" + cookiePath;
+        }
+      }
+      return;
+    }
+    if (previouslyAllowed) return;
+    if (!installed) installTag();
+    if (!countedPage) {
+      event("page_view");
+      countedPage = true;
+    }
+    if (selectedEtf) event("view_etf", selectedEtf);
+  }
+
+  settings.addEventListener("click", () => {
+    showPreferences(panel.hidden);
+    if (!panel.hidden) panel.querySelector("button").focus();
+  });
+  panel.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      showPreferences(false);
+      settings.focus();
+    }
+  });
+  for (const button of panel.querySelectorAll("[data-choice]")) {
+    button.addEventListener("click", () => {
+      const choice = button.dataset.choice;
+      try { localStorage.setItem(preferenceKey, choice); } catch { /* This tab still honors the choice. */ }
+      showPreferences(false);
+      setAllowed(choice === "allow");
+      settings.focus();
+    });
+  }
+  window.addEventListener("storage", e => {
+    if (e.key !== preferenceKey && e.key !== null) return;
+    setAllowed(e.newValue === "allow");
+    showPreferences(e.newValue === null);
+  });
+
+  window.muAnalytics = {
+    viewEtf(ticker, region, venue) {
+      selectedEtf = {mu_ticker: venue + ":" + ticker, mu_region: region};
+      if (allowed) event("view_etf", selectedEtf);
+    },
+  };
+
+  let preference;
+  try { preference = localStorage.getItem(preferenceKey); } catch { /* Start with collection off. */ }
+  setAllowed(preference === "allow");
+  showPreferences(preference !== "allow" && preference !== "deny");
 })();
 </script></body></html>
