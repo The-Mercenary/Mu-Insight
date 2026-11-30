@@ -11,6 +11,8 @@ on:
       - manifest.webmanifest
       - sitemap.xml
       - llms.txt
+      - etf/**
+      - googlea40395d5c04ceab6.html
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -42,6 +44,8 @@ jobs:
           mkdir _site
           cp index.html research.html manifest.webmanifest sitemap.xml llms.txt _site/
           cp -r feed icons _site/
+          cp googlea40395d5c04ceab6.html _site/
+          if test -d etf; then cp -r etf _site/; fi
       - name: Upload the website artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0 # v4
         with:
