@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TQQQ 전망·백테스트 | Mu Insight by The Mercenary</title>
+<meta name="description" content="TQQQ의 Nasdaq-100 Index 연계 가격 전망, 목표 거래일, 예상 범위와 과거 모델 검증을 확인하세요.">
+<meta name="application-name" content="Mu Insight by The Mercenary">
+<meta name="theme-color" content="#0c1319">
+<meta name="apple-mobile-web-app-title" content="Mu Insight">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="canonical" href="https://themercenary.org/Mu-Insight/etf/tqqq.html">
+<link rel="manifest" href="https://themercenary.org/Mu-Insight/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="https://themercenary.org/Mu-Insight/icons/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://themercenary.org/Mu-Insight/icons/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="https://themercenary.org/Mu-Insight/sitemap.xml">
+<link rel="describedby" type="text/plain" href="https://themercenary.org/Mu-Insight/llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Mu Insight by The Mercenary">
+<meta property="og:title" content="TQQQ 전망·백테스트 | Mu Insight by The Mercenary">
+<meta property="og:description" content="TQQQ의 Nasdaq-100 Index 연계 가격 전망, 목표 거래일, 예상 범위와 과거 모델 검증을 확인하세요.">
+<meta property="og:url" content="https://themercenary.org/Mu-Insight/etf/tqqq.html">
+<meta property="og:image" content="https://themercenary.org/Mu-Insight/icons/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mu Insight by The Mercenary · 지역별 ETF 뉴스와 가격 전망">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TQQQ 전망·백테스트 | Mu Insight by The Mercenary">
+<meta name="twitter:description" content="TQQQ의 Nasdaq-100 Index 연계 가격 전망, 목표 거래일, 예상 범위와 과거 모델 검증을 확인하세요.">
+<meta name="twitter:image" content="https://themercenary.org/Mu-Insight/icons/share.png">
+<meta name="twitter:image:alt" content="Mu Insight by The Mercenary · 지역별 ETF 뉴스와 가격 전망">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://themercenary.org/#organization", "name": "The Mercenary", "url": "https://themercenary.org/"}, {"@type": "WebSite", "@id": "https://themercenary.org/Mu-Insight/#website", "url": "https://themercenary.org/Mu-Insight/", "name": "Mu Insight by The Mercenary", "alternateName": "Mu Insight", "inLanguage": "ko", "publisher": {"@id": "https://themercenary.org/#organization"}, "image": "https://themercenary.org/Mu-Insight/icons/app-512.png", "about": "지역별 ETF·ETN 뉴스와 가격 전망"}, {"@type": "WebPage", "@id": "https://themercenary.org/Mu-Insight/etf/tqqq.html#webpage", "url": "https://themercenary.org/Mu-Insight/etf/tqqq.html", "name": "TQQQ 전망·백테스트 | Mu Insight by The Mercenary", "description": "TQQQ의 Nasdaq-100 Index 연계 가격 전망, 목표 거래일, 예상 범위와 과거 모델 검증을 확인하세요.", "inLanguage": "ko", "isPartOf": {"@id": "https://themercenary.org/Mu-Insight/#website"}, "image": "https://themercenary.org/Mu-Insight/icons/share.png", "publisher": {"@id": "https://themercenary.org/#organization"}}]}</script>
+<style>
+:root { color-scheme: light; --ink: #142824; --sub: #435650; --line: #dbe5df;
+  --surface: #fff; --paper: #f4f7f3; --green: #065746; --tint: #e5f3eb;
+  font: 15px/1.62 system-ui, 'Noto Sans CJK KR', sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+main { width: min(1140px, calc(100% - 36px)); margin: 0 auto; padding: 36px 0 64px; }
+h1, h2, h3, h4, p { margin: 0; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.45rem); line-height: 1.1; letter-spacing: -.045em; }
+h2 { font-size: 1.55rem; letter-spacing: -.035em; }
+h3 { font-size: 1.12rem; line-height: 1.55; }
+h4 { font-size: 1rem; }
+a { color: var(--green); text-underline-offset: .2em; }
+a:focus-visible, summary:focus-visible, .scroll:focus-visible { outline: 3px solid #168374; outline-offset: 3px; }
+header.page { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.updated, .aux, small { color: var(--sub); }
+.updated, .meta, .chip, .score { font-variant-numeric: tabular-nums; }
+nav { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; margin: 24px 0 12px; }
+nav a { display: grid; gap: 2px; padding: 12px; border: 1px solid var(--line);
+  border-radius: 9px; background: var(--surface); text-decoration: none; color: var(--ink); }
+nav a:hover { border-color: var(--green); background: var(--tint); }
+nav strong { color: var(--green); font-size: 1.18rem; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-bottom: 2px; }
+section { margin-top: 32px; scroll-margin-top: 18px; }
+.heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 15px; margin-bottom: 10px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); gap: 14px; }
+article, .panel { border: 1px solid var(--line); border-radius: 12px; padding: 16px 19px; background: var(--surface); }
+article header { display: flex; gap: 7px; flex-wrap: wrap; align-items: baseline; margin-bottom: 6px; }
+.chip { display: inline-block; border-radius: 8px; padding: 2px 8px; color: var(--green);
+  background: var(--tint); font-size: .84rem; font-weight: 630; }
+.chip.pending, .chip.failed, .chip.error { background: #fcf0d6; color: #633d08; }
+.chip.resolved { background: #e6edf7; color: #264466; }
+.metrics { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 11px 0 7px; }
+dl { margin: 0; }
+dd { margin: 0; }
+.metrics dt, .meta dt { color: var(--sub); font-size: .9rem; }
+.metrics dd { font-size: 1.48rem; font-weight: 700; line-height: 1.2; }
+.metrics div:first-child dd { color: var(--green); }
+.meta { display: flex; flex-wrap: wrap; gap: 7px 19px; margin: 4px 0 10px; }
+.meta div { min-width: 85px; }
+.meta dd, li, td, .narrative { overflow-wrap: anywhere; }
+.note { background: var(--tint); border-left: 3px solid #28745f; padding: 7px 10px; margin-top: 10px; }
+.narrative { margin: 10px 0; white-space: pre-line; }
+details { margin-top: 11px; border-top: 1px solid var(--line); padding-top: 8px; }
+summary { cursor: pointer; color: var(--green); font-weight: 620; }
+details p { margin: 6px 0; }
+ul { margin: 6px 0; padding-left: 20px; }
+.scenarios { display: grid; gap: 6px; padding: 0; list-style: none; }
+.scenarios li { border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+.scenarios p { margin: 2px 0; }
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { width: 0; }
+.scroll { overflow-x: auto; }
+@media (max-width: 830px) {
+  .scroll { scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+}
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; text-align: left; }
+caption { text-align: left; color: var(--sub); margin-bottom: 8px; }
+th, td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: #2c4038; }
+tbody tr:last-child td { border-bottom: 0; }
+.sources td:first-child, .dates, .score { white-space: nowrap; }
+.renewal { margin-bottom: 10px; }
+.renewal .note { margin-top: 6px; }
+.records { padding: 0; list-style: none; }
+.records li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.records li:last-child { border-bottom: 0; }
+#markets .cards { margin-top: 12px; }
+#markets article { min-width: 0; scroll-margin-top: 14px; }
+#markets article:has(> details[open]) { grid-column: 1 / -1; }
+#markets article > details { margin: 0; border: 0; padding: 0; }
+.market-chart { margin: 15px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.chart-tools, .chart-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 13px; }
+.chart-tools { justify-content: space-between; margin: 4px 0 10px; }
+.chart-tools button { font: inherit; font-size: .9rem; padding: 4px 9px; border: 1px solid var(--line);
+  color: var(--ink); background: var(--surface); border-radius: 6px; cursor: pointer; }
+.chart-tools button[aria-pressed="true"] { color: white; background: var(--green); border-color: var(--green); }
+.chart-tools button:focus-visible, .chart-tools input:focus-visible, .market-chart canvas:focus-visible {
+  outline: 2px solid #168374; outline-offset: 2px; }
+.chart-tools input { accent-color: var(--green); }
+.chart-legend { color: var(--sub); font-size: .88rem; }
+.chart-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.chart-legend .actual { background: #08735c; }
+.chart-legend .projected { background: #2857a7; height: 8px; width: 8px; border-radius: 50%; }
+.chart-legend .range { background: #567cb7; }
+.market-chart canvas { display: block; width: 100%; height: clamp(250px, 43vw, 425px); margin-top: 6px; }
+.chart-reading { display: block; border-radius: 6px; padding: 7px 9px; margin: 4px 0 6px;
+  min-height: 3em; background: #eef4fb; color: #213e64; font-variant-numeric: tabular-nums; }
+.market-news .scenarios { grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); margin: 9px 0; }
+.market-news .topic { margin: 4px 0; }
+.news-price-table { margin-top: 13px; }
+.news-price-table h4 { margin-bottom: 5px; }
+.news-price-table .scenarios { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+#market-methods { margin-top: 16px; }
+@media(max-width: 720px) { nav { grid-template-columns: repeat(3, 1fr); } }
+@media(max-width: 390px) { main { width: calc(100% - 24px); } article, .panel { padding: 13px; } }
+
+.etf-brand { font-weight: 700; margin-bottom: 8px; }
+.etf-deck { margin-top: 12px; color: var(--sub); }
+.etf-page section > * + * { margin-top: 12px; }
+</style></head><body><main class="etf-page">
+<header><p class="etf-brand"><a href="../">Mu Insight by The Mercenary</a></p>
+<h1>TQQQ 가격 전망</h1>
+<p class="etf-deck">나스닥100 일간 수익률 +3배 목표. 여러 거래일의 누적수익률은 지수 누적수익률의 +3배와 다를 수 있음 거래 통화는 USD입니다.</p></header>
+<div class="jump"><a href="../#r/US/TQQQ">이 종목 관련 뉴스</a><a href="../research.html">전체 모델 검증</a>
+<a href="../etf/kodex-200.html">KODEX 200 (069500) 전망</a><a href="../etf/sqqq.html">SQQQ 전망</a><button type="button" id="mu-analytics-settings" aria-controls="mu-analytics" aria-expanded="false">통계 설정</button></div>
+<section aria-labelledby="etf-forecast"><h2 id="etf-forecast">시세 이력 기반 전망</h2>
+<p class="aux">발행일별 예상 종가와 가격 범위입니다. 판정에는 목표 거래일의 정규장 종가를 사용합니다.</p>
+<div class="panel scroll " tabindex="0" role="region" aria-label="TQQQ · 예상 종가 (USD)"><table><caption>TQQQ · 예상 종가 (USD)</caption><thead><tr><th scope="col">기간</th><th scope="col">발행일</th><th scope="col">현지 판정일</th><th scope="col">상승</th><th scope="col">하락</th><th scope="col">예상 종가 [범위]</th></tr></thead><tbody><tr><td>30일</td><td>2026-11-30</td><td>2026-12-29</td><td>66.7%</td><td>32.6%</td><td>51.27 [41.27~58.19]</td></tr><tr><td>90일</td><td>2026-11-30</td><td>2027-03-01</td><td>63%</td><td>37%</td><td>58.27 [34.26~75.05]</td></tr><tr><td>6개월</td><td>2026-12-01</td><td>2027-05-31</td><td>69.6%</td><td>30.4%</td><td>60.44 [34.83~78.6]</td></tr><tr><td>1년</td><td>2026-12-01</td><td>2027-11-30</td><td>75%</td><td>25%</td><td>78.01 [38.41~105.68]</td></tr><tr><td>5년 · 탐색</td><td>2026-11-28</td><td>2031-11-27</td><td>75%</td><td>25%</td><td>155.34 [88.11~576.41]</td></tr></tbody></table></div><figure class="market-chart" data-market-series="ETF:US:TQQQ"><figcaption><h4>TQQQ 과거 월평균과 미래 전망</h4><p data-market-reference>차트 기준일 2026-12-01</p></figcaption><div class="chart-tools"><div role="group" aria-label="차트 표시 기간"><button type="button" data-market-window="5" aria-pressed="true">과거·미래 5년</button> <button type="button" data-market-window="1" aria-pressed="false">과거·미래 1년</button></div><label><input type="checkbox" data-market-news checked> 뉴스 반영 전망</label><label><input type="checkbox" data-market-log> 같은 비율 변화에 같은 간격</label></div><div class="chart-legend"><span data-market-actual><i class="actual"></i>월평균 종가</span><span><i class="projected"></i>예상 종가</span><span><i class="range"></i>예상 가격 범위</span></div><canvas tabindex="0" aria-label="TQQQ 가격 차트. 좌우 방향키로 날짜 확인" aria-describedby="chart-note-TQQQ">가격과 확률은 아래 표에서 확인할 수 있습니다.</canvas><output class="chart-reading">차트에 마우스를 올리거나 좌우 방향키로 날짜와 가격을 확인하세요.</output><p class="aux" id="chart-note-TQQQ">2024-12 ~ 2026-10 정규장 종가 월평균 · <a href="https://getmarkethistory.com/docs/bars" target="_blank" rel="noopener noreferrer">Market History</a>. 예상 가격 범위는 과거 수익률의 가운데 80%를 기준으로 계산합니다. 발행된 전망 30일, 90일, 6개월, 1년, 5년. </p><p class="note">TQQQ의 목표는 기초지수의 하루 수익률 기준입니다. 여러 날의 상품 가격은 그 사이 등락 순서와 변동폭의 영향을 받습니다.</p></figure><div class="news-price-table"><h4>로컬 LLM 뉴스 반영 전망 · 검증 중</h4><p class="aux">최근 발행 2026-11-30 00:43 KST. 뉴스 점수는 50점에서 균형이며, 위로 갈수록 상방 근거가 강합니다.</p><div class="panel scroll " tabindex="0" role="region" aria-label="동일 시점 시세 기준 → 뉴스 반영 · USD"><table><caption>동일 시점 시세 기준 → 뉴스 반영 · USD</caption><thead><tr><th scope="col">기간</th><th scope="col">현지 판정일</th><th scope="col">뉴스 점수</th><th scope="col">상승 확률</th><th scope="col">하락 확률</th><th scope="col">보합</th><th scope="col">예상 종가</th><th scope="col">뉴스 예상 범위</th><th scope="col">상태</th></tr></thead><tbody><tr><td>30일</td><td>2026-12-29</td><td>40.5점 · 하향 보정</td><td>66.7% → 63.4%</td><td>32.6% → 35.9%</td><td>0.7%</td><td>51.27 → 50.69</td><td>40.81~57.54</td><td><span class="chip open">추적 중</span></td></tr><tr><td>90일</td><td>2027-03-01</td><td>40.5점 · 하향 보정</td><td>63% → 60.9%</td><td>37% → 39.1%</td><td>0%</td><td>58.27 → 57.29</td><td>33.69~73.79</td><td><span class="chip open">추적 중</span></td></tr></tbody></table></div></div></section>
+<section aria-labelledby="etf-validation"><h2 id="etf-validation">모델 검증</h2>
+<div class="panel scroll " tabindex="0" role="region" aria-label="과거 발행일 재현 · 시세 이력과 가격 불변 비교"><table><caption>과거 발행일 재현 · 시세 이력과 가격 불변 비교</caption><thead><tr><th scope="col">종목</th><th scope="col">기간</th><th scope="col">비교 방식</th><th scope="col">비교 건수</th><th scope="col">비중첩 구간</th><th scope="col">브라이어</th><th scope="col">수익률 평균 절대오차 (%p)</th><th scope="col">80% 범위 적중</th><th scope="col">범위 점수</th><th scope="col">범위 점수 차이 95% 구간</th></tr></thead><tbody><tr><td>TQQQ</td><td>30일</td><td>시세 이력 → 가격 불변</td><td>200</td><td>40</td><td>0.459 → 0.5</td><td>12.6 → 13.2</td><td>78% → 69%</td><td>65.4 → 72.1</td><td>[+0.57, +12.74]</td></tr><tr><td>TQQQ</td><td>90일</td><td>시세 이력 → 가격 불변</td><td>191</td><td>15</td><td>0.422 → 0.505</td><td>23.3 → 26</td><td>74.3% → 65.4%</td><td>118 → 149</td><td>[+6.69, +56.65]</td></tr></tbody></table></div><h3>나스닥100 일별 경로 백테스트</h3><div class="panel scroll " tabindex="0" role="region" aria-label="수익률 평균 절대오차 (%p) · 낮을수록 좋음"><table><caption>수익률 평균 절대오차 (%p) · 낮을수록 좋음</caption><thead><tr><th scope="col">기간</th><th scope="col">비교 건수</th><th scope="col">비중첩 구간</th><th scope="col">시세 이력</th><th scope="col">일별 경로</th></tr></thead><tbody><tr><td>30일</td><td>200</td><td>40</td><td>12.56</td><td>12.65</td></tr><tr><td>90일</td><td>191</td><td>14</td><td>23.34</td><td>23.26</td></tr></tbody></table></div><p class="aux">공개 뉴스 반영 전망의 판정 표본을 기다리고 있습니다.</p>
+<p><a href="../research.html#nasdaq-paths">전체 백테스트 방법과 비교 결과</a></p></section>
+<section aria-labelledby="etf-sources"><h2 id="etf-sources">데이터 출처</h2>
+<p>상품 정보는 <a href="https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq" target="_blank" rel="noopener noreferrer">운용사 공식 자료</a>에서 확인할 수 있습니다. 시세 입력은 <a href="https://docs.alpaca.markets/us/reference/stockbars" target="_blank" rel="noopener noreferrer">Alpaca 주식·ETF 일봉 API</a>를 사용합니다.</p>
+<p>공개 차트의 과거 종가는 표시 가능한 집계 자료가 있는 기간에 제공됩니다. 전망 수치는 투자 성과를 보장하지 않습니다.</p></section>
+</main><script id="market-chart-data" type="application/json">{"ETF:US:TQQQ":{"name":"TQQQ","unit":"USD","forecasts":[{"date":"2026-12-29","label":"30일","price":50.6888072,"low":40.8056449,"high":57.5370239,"up":0.6337333333333333,"down":0.3593222222222222,"issued":"2026-11-30","basis":"sip","price_method":"로컬 LLM 뉴스 반영","news_score":40.5,"news_comparison":true},{"date":"2026-12-29","label":"30일","price":51.2656678,"low":41.2700308,"high":58.1918201,"up":0.6666666666666666,"down":0.3263888888888889,"issued":"2026-11-30","basis":"sip","price_method":"동일 시점 시세 이력 기준","news_score":null,"news_comparison":true},{"date":"2027-03-01","label":"90일","price":57.2904481,"low":33.6868508,"high":73.7929302,"up":0.6088739130434783,"down":0.39112608695652173,"issued":"2026-11-30","basis":"sip","price_method":"로컬 LLM 뉴스 반영","news_score":40.5,"news_comparison":true},{"date":"2027-03-01","label":"90일","price":58.2672963,"low":34.2612387,"high":75.051159,"up":0.6304347826086957,"down":0.3695652173913043,"issued":"2026-11-30","basis":"sip","price_method":"동일 시점 시세 이력 기준","news_score":null,"news_comparison":true},{"date":"2027-05-31","label":"6개월","price":60.4378958,"low":34.8337167,"high":78.6023425,"up":0.6956521739130435,"down":0.30434782608695654,"issued":"2026-12-01","basis":"sip","price_method":"시세 이력 기준","news_score":null,"news_comparison":false},{"date":"2027-11-30","label":"1년","price":78.0081685,"low":38.4067587,"high":105.675398,"up":0.75,"down":0.25,"issued":"2026-12-01","basis":"sip","price_method":"시세 이력 기준","news_score":null,"news_comparison":false},{"date":"2031-11-27","label":"5년","price":155.340022,"low":88.1061921,"high":576.410895,"up":0.75,"down":0.25,"issued":"2026-11-28","basis":"sip","price_method":"5년 월말 수익률 탐색 전망","news_score":null,"news_comparison":false}],"today":"2026-12-01","domains":{"5":["2021-12-01","2031-12-01"],"1":["2025-12-01","2027-12-01"]},"monthly_means":[["2024-12-31",42.86],["2025-01-31",40.91],["2025-02-28",41.82],["2025-03-31",31.6],["2025-04-30",24.57],["2025-05-31",32.88],["2025-06-30",37.78],["2025-07-31",43.01],["2025-08-31",45.14],["2025-09-30",48.79],["2025-10-31",53.96],["2025-11-30",52.92],["2025-12-31",54.28],["2026-01-31",54.52],["2026-02-28",50.13],["2026-03-31",45.86],["2026-04-30",54.38],["2026-05-31",75.53],["2026-06-30",78.61],["2026-07-31",69.82],["2026-08-31",72.71],["2026-09-30",73.58],["2026-10-31",74.37]]}}</script><script>(() => {
+  "use strict";
+
+  const all = JSON.parse(document.getElementById("market-chart-data").textContent);
+  const markets = document.querySelector("#markets, #public-markets");
+  const day = value => Date.parse(value + "T00:00:00Z");
+  const number = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 2 });
+  const percent = new Intl.NumberFormat("ko-KR", { style: "percent", maximumFractionDigits: 1 });
+  const dark = document.body.classList.contains("desk");
+  const actualColor = dark ? "#29d5ce" : "#08735c";
+  const forecastColor = dark ? "#59e1dc" : "#2857a7";
+  const help = "차트에 마우스를 올리거나 좌우 방향키로 날짜와 가격을 확인하세요.";
+
+  function showReading(output, point, unit) {
+    if (!point) return;
+    const price = number.format(point.price);
+    if (!point.projected) {
+      output.textContent = point.date + (point.monthly ? " 월평균 종가 " : " 실제 종가 ") + price + " " + unit;
+      return;
+    }
+    const parts = [
+      point.date + " · " + point.label,
+      "예상 종가 " + price + " " + unit,
+      "범위 " + number.format(point.low) + "–" + number.format(point.high) + " " + unit,
+    ];
+    if (point.up != null) parts.push("상승 " + percent.format(point.up));
+    if (point.down != null) parts.push("하락 " + percent.format(point.down));
+    if (point.news_score != null) parts.push("뉴스 점수 " + number.format(point.news_score) + "/100");
+    if (point.price_method) parts.push(point.price_method);
+    if (point.issued) parts.push("발행 " + point.issued);
+    if (point.basis) parts.push(point.basis.toUpperCase());
+    output.textContent = parts.join(" · ");
+  }
+
+  function setup(figure, data) {
+    const canvas = figure.querySelector("canvas");
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    const output = figure.querySelector("output");
+    const controls = figure.querySelectorAll("[data-market-window]");
+    const useLog = figure.querySelector("[data-market-log]");
+    const useNews = figure.querySelector("[data-market-news]");
+    let actuals, future, today;
+    let window = "5";
+    let selected = null;
+    let plot = null;
+
+    function setData(next) {
+      data = next;
+      const monthly = !data.actuals && Boolean(data.monthly_means?.length);
+      actuals = (data.actuals ?? data.monthly_means ?? []).map(([date, price]) => ({
+        date, price, time: day(date), monthly
+      }));
+      future = data.forecasts.map(point => ({ ...point, time: day(point.date), projected: true }));
+      today = day(data.today);
+      window = "5";
+      selected = null;
+      const historyPrices = actuals.map(point => point.price);
+      useLog.checked = historyPrices.length > 0 && Math.max(...historyPrices) / Math.min(...historyPrices) >= 30;
+      const period = "과거·미래";
+      for (const control of controls) {
+        const years = control.dataset.marketWindow;
+        control.textContent = period + " " + years + "년";
+        control.setAttribute("aria-pressed", String(years === window));
+      }
+      output.textContent = help;
+      draw();
+    }
+
+    function draw() {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (width < 180 || height < 150) return;
+      const density = Math.min(devicePixelRatio || 1, 2);
+      const pixelsWide = Math.round(width * density);
+      const pixelsHigh = Math.round(height * density);
+      if (canvas.width !== pixelsWide) canvas.width = pixelsWide;
+      if (canvas.height !== pixelsHigh) canvas.height = pixelsHigh;
+      context.setTransform(density, 0, 0, density, 0, 0);
+      context.clearRect(0, 0, width, height);
+      context.font = "12px system-ui, sans-serif";
+
+      const [start, end] = data.domains[window].map(day);
+      const inWindow = point => point.time >= start && point.time <= end;
+      const past = actuals.filter(inWindow);
+      const upcoming = future.filter(point => inWindow(point)
+        && (!point.news_comparison || Boolean(useNews?.checked) === (point.news_score != null)));
+      const prices = [...past.map(point => point.price), ...upcoming.flatMap(point => [point.low, point.high])];
+      if (!prices.length) {
+        context.fillStyle = dark ? "#aebcc6" : "#435650";
+        context.fillText("이 기간에 확인된 가격 기록이 없습니다.", 12, 35);
+        plot = null;
+        return;
+      }
+
+      const transform = useLog.checked ? Math.log : value => value;
+      const restore = useLog.checked ? Math.exp : value => value;
+      const low = transform(Math.min(...prices));
+      const high = transform(Math.max(...prices));
+      const padding = (high - low) * .07 || Math.max(Math.abs(high) * .04, .02);
+      const bottomValue = useLog.checked ? low - padding : Math.max(0, low - padding);
+      const topValue = high + padding;
+      const ticks = Array.from({ length: 5 }, (_, index) =>
+        number.format(restore(bottomValue + (topValue - bottomValue) * index / 4)));
+      const left = Math.max(42, ...ticks.map(label => context.measureText(label).width + 11));
+      const right = width - 14;
+      const top = 36;
+      const bottom = height - 29;
+      const x = time => left + (time - start) / (end - start) * (right - left);
+      const y = price => bottom - (transform(price) - bottomValue) / (topValue - bottomValue) * (bottom - top);
+      const points = [...past, ...upcoming].sort((first, second) => first.time - second.time);
+      plot = { points, x, y, todayX: x(today), left, right };
+
+      context.fillStyle = dark ? "#111c25" : "#eef4fb";
+      context.fillRect(x(today), top, right - x(today), bottom - top);
+      context.fillStyle = dark ? "#aebcc6" : "#435650";
+      context.textAlign = "left";
+      context.textBaseline = "middle";
+      context.fillText(data.unit, 1, 15);
+      context.fillText("전망", x(today) + 7, 15);
+      if (start < today) {
+        context.textAlign = "right";
+        context.fillText("과거", x(today) - 7, 15);
+      }
+      context.textAlign = "right";
+      for (let i = 0; i < ticks.length; i++) {
+        const level = bottom - i / 4 * (bottom - top);
+        context.fillText(ticks[i], left - 7, level);
+        context.strokeStyle = dark ? "#2c3943" : "#dbe5df";
+        context.lineWidth = 1;
+        context.beginPath();
+        context.moveTo(left, level);
+        context.lineTo(right, level);
+        context.stroke();
+      }
+      context.textAlign = "center";
+      const tickLabels = { "5": 10, "1": 8 };
+      const tickCount = width < 550 ? 4 : tickLabels[window];
+      for (let i = 0; i <= tickCount; i++) {
+        const time = start + (end - start) * i / tickCount;
+        const iso = new Date(time).toISOString();
+        const isReference = i === tickCount / 2;
+        const label = isReference ? "기준일" : window === "5" ? iso.slice(0, 4) : iso.slice(2, 7).replace("-", ".");
+        const tickX = Math.max(left, Math.min(right - 5, x(time)));
+        context.fillText(label, tickX, bottom + 16);
+      }
+      context.strokeStyle = dark ? "#7f929d" : "#6b7e76";
+      context.setLineDash([4, 4]);
+      context.beginPath();
+      context.moveTo(x(today), top);
+      context.lineTo(x(today), bottom);
+      context.stroke();
+      context.setLineDash([]);
+
+      if (!past.length) {
+        context.textAlign = "center";
+        context.fillText("과거 시세 미제공", (left + x(today)) / 2, top + 20);
+      }
+      if (past[0]?.monthly && x(past[0].time) - left > 82) {
+        context.textAlign = "center";
+        context.fillText("공개 이력 없음", (left + x(past[0].time)) / 2, top + 18);
+      }
+      context.strokeStyle = actualColor;
+      context.lineWidth = 2;
+      context.lineJoin = "round";
+      context.beginPath();
+      let previous;
+      for (const point of past) {
+        if (!previous || point.time - previous.time > 45 * 86400000) {
+          context.moveTo(x(point.time), y(point.price));
+        } else {
+          context.lineTo(x(point.time), y(point.price));
+        }
+        previous = point;
+      }
+      context.stroke();
+      if (past.length) {
+        context.fillStyle = actualColor;
+        context.beginPath();
+        context.arc(x(previous.time), y(previous.price), 3.5, 0, 2 * Math.PI);
+        context.fill();
+      }
+
+      for (const point of upcoming) {
+        const horizontal = x(point.time);
+        const lower = y(point.low);
+        const upper = y(point.high);
+        const middle = y(point.price);
+        context.strokeStyle = dark ? "#a8bac8" : "#567cb7";
+        context.lineWidth = 1.8;
+        context.beginPath();
+        context.moveTo(horizontal, upper);
+        context.lineTo(horizontal, lower);
+        context.moveTo(horizontal - 4, upper);
+        context.lineTo(horizontal + 4, upper);
+        context.moveTo(horizontal - 4, lower);
+        context.lineTo(horizontal + 4, lower);
+        context.stroke();
+        context.fillStyle = forecastColor;
+        context.beginPath();
+        context.arc(horizontal, middle, 4.2, 0, 2 * Math.PI);
+        context.fill();
+      }
+
+      if (selected && points.includes(selected)) {
+        const horizontal = x(selected.time);
+        const vertical = y(selected.price);
+        context.strokeStyle = dark ? "#bcc9d1" : "#51655e";
+        context.lineWidth = 1;
+        context.setLineDash([3, 4]);
+        context.beginPath();
+        context.moveTo(horizontal, top);
+        context.lineTo(horizontal, bottom);
+        context.stroke();
+        context.setLineDash([]);
+        context.strokeStyle = selected.projected ? forecastColor : actualColor;
+        context.lineWidth = 2;
+        context.beginPath();
+        context.arc(horizontal, vertical, 7, 0, 2 * Math.PI);
+        context.stroke();
+      }
+    }
+
+    function choose(point, emptyMessage = help) {
+      if (dark) figure.dispatchEvent(new CustomEvent("market-reading", {detail: point && {...point, chartX:plot.x(point.time)}}));
+      if (selected !== point) {
+        selected = point;
+        draw();
+      }
+      if (point) showReading(output, point, data.unit);
+      else if (output.textContent !== emptyMessage) output.textContent = emptyMessage;
+    }
+
+    function readPointer(event) {
+      if (!plot) return;
+      const horizontal = event.clientX - canvas.getBoundingClientRect().left;
+      if (horizontal < plot.left - 12 || horizontal > plot.right + 10) return choose(null);
+      let nearest = null;
+      let distance = 26;
+      for (const point of plot.points) {
+        const difference = Math.abs(plot.x(point.time) - horizontal);
+        if (difference < distance) {
+          nearest = point;
+          distance = difference;
+        }
+      }
+      choose(nearest, horizontal >= plot.todayX ? "이 날짜 부근에 발행된 수치 전망이 없습니다." : "이 날짜 부근에 종가 기록이 없습니다.");
+    }
+
+    for (const button of controls) {
+      button.addEventListener("click", () => {
+        window = button.dataset.marketWindow;
+        for (const control of controls) control.setAttribute("aria-pressed", String(control === button));
+        choose(null);
+        draw();
+      });
+    }
+    figure.addEventListener("market-select", event => {
+      const target = plot?.points.find(p => p.projected && p.label === event.detail);
+      if (target) choose(target);
+    });
+    useLog.addEventListener("change", draw);
+    useNews?.addEventListener("change", () => {
+      choose(null);
+      draw();
+    });
+    canvas.addEventListener("pointermove", readPointer);
+    canvas.addEventListener("pointerdown", readPointer);
+    canvas.addEventListener("pointerleave", event => { if (event.pointerType !== "touch") choose(null); });
+    canvas.addEventListener("keydown", event => {
+      if (!plot || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const points = plot.points;
+      if (event.key === "Home") return choose(points[0]);
+      if (event.key === "End") return choose(points[points.length - 1]);
+      const current = selected ? points.indexOf(selected) : points.findLastIndex(point => !point.projected);
+      const offset = event.key === "ArrowRight" ? 1 : -1;
+      choose(points[Math.max(0, Math.min(points.length - 1, current + offset))]);
+    });
+    new ResizeObserver(draw).observe(canvas);
+    setData(data);
+    return setData;
+  }
+
+  function reveal(hash) {
+    const target = document.getElementById(hash.slice(1));
+    const article = target?.closest("article");
+    const details = article?.querySelector("details");
+    if (!details || !markets?.contains(article)) return;
+    details.open = true;
+    requestAnimationFrame(() => article.scrollIntoView());
+  }
+
+  const charts = new Map();
+  for (const figure of document.querySelectorAll("[data-market-series]")) {
+    const series = figure.dataset.marketSeries;
+    if (all[series]) charts.set(series, { figure, replace: setup(figure, all[series]) });
+  }
+
+  function validLocalChart(data, expected) {
+    const price = value => Number.isFinite(value) && value > 0;
+    const date = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(day(value));
+    return data?.name === expected.name && data.unit === expected.unit && date(data.today)
+      && ["1", "5"].every(period => {
+        const range = data.domains?.[period];
+        return Array.isArray(range) && range.length === 2 && range.every(date) && range[0] < data.today && data.today < range[1];
+      })
+      && Array.isArray(data.actuals) && data.actuals.length > 0
+      && data.actuals.every(point => Array.isArray(point) && date(point[0]) && price(point[1]) && point[0] <= data.today)
+      && Array.isArray(data.forecasts) && data.forecasts.every(point => point && date(point.date)
+        && typeof point.label === "string" && (!point.basis || typeof point.basis === "string")
+        && [point.low, point.price, point.high].every(price) && point.low <= point.price && point.price <= point.high);
+  }
+
+  if (dark) window.MuDeskChart = {setup, validLocalChart};
+  const localFile = document.getElementById("market-local-report");
+  localFile?.addEventListener("change", async () => {
+    const file = localFile.files[0];
+    const status = document.getElementById("market-local-status");
+    if (!file) return;
+    try {
+      if (file.size > 8 * 1024 * 1024) throw new Error();
+      const text = await file.text();
+      // Read just the chart data from the file. Do not load its HTML or run its scripts.
+      const packet = text.match(/<script id="market-chart-data" type="application\/json">([^<]*)<\/script>/);
+      const data = JSON.parse(packet?.[1] ?? "{}");
+      let matched = 0;
+      for (const [series, chart] of charts) {
+        const next = data?.[series];
+        if (!chart.replace || !validLocalChart(next, all[series])) continue;
+        const figure = chart.figure;
+        const container = figure.closest(".public-charts");
+        const history = container?.querySelector(".public-history, .public-chart-link");
+        if (history) history.hidden = true;
+        figure.querySelector("figcaption h4").textContent = next.name + " 과거 종가와 미래 전망";
+        figure.querySelector("[data-market-reference]").textContent = "로컬 보고서 기준 " + next.today;
+        const legend = figure.querySelector("[data-market-actual]");
+        legend.hidden = false;
+        legend.lastChild.textContent = "실제 종가";
+        chart.replace(next);
+        matched += 1;
+      }
+      status.textContent = matched ? "이 탭에서 " + matched + "개 종목의 통합 차트를 표시합니다."
+        : "이 대시보드의 종목과 일치하는 로컬 차트 자료가 없습니다.";
+    } catch {
+      status.textContent = "Mu Insight의 로컬 보고서 report/index.html을 선택하세요.";
+    }
+    localFile.value = "";
+  });
+
+  for (const frame of document.querySelectorAll("iframe[data-history-src]")) {
+    const details = frame.closest("details");
+    const loadHistory = () => {
+      if (details?.open && !frame.hasAttribute("src")) frame.src = frame.dataset.historySrc;
+    };
+    details?.addEventListener("toggle", loadHistory);
+    loadHistory();
+  }
+  markets?.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#etf-"]');
+    if (link) reveal(link.hash);
+  });
+  addEventListener("hashchange", () => reveal(location.hash));
+  reveal(location.hash);
+})();
+</script><style>
+#mu-analytics-settings{font:inherit;font-size:.75rem;color:inherit;border:1px solid #657785;border-radius:6px;
+  padding:.22rem .45rem;background:transparent;cursor:pointer;white-space:nowrap}
+#mu-analytics[hidden]{display:none}
+#mu-analytics{position:fixed;z-index:10;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));
+  width:min(27rem,calc(100% - 2rem));box-sizing:border-box;border:1px solid #536b7b;border-radius:12px;
+  padding:1rem;background:#14212b;color:#edf3f6;box-shadow:0 5px 24px #0006}
+#mu-analytics h2{font:700 1rem/1.4 system-ui;margin:0 0 .35rem;color:inherit}
+#mu-analytics p{font:400 .86rem/1.6 system-ui;margin:0 0 .75rem;color:inherit}
+#mu-analytics .choices{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+#mu-analytics button{font:inherit;font-size:.83rem;color:inherit;background:transparent;cursor:pointer;
+  border:1px solid #79909d;border-radius:5px;padding:.45rem .75rem}
+#mu-analytics [data-choice="allow"]{background:#2ad2c6;color:#092027;border-color:#2ad2c6;font-weight:700}
+</style>
+<aside id="mu-analytics" data-measurement-id="G-B6VKHXM8E6"
+  data-site-path="/Mu-Insight/" hidden aria-labelledby="mu-analytics-title">
+  <h2 id="mu-analytics-title">방문 통계</h2>
+  <p>허용하면 Google Analytics로 방문 출처, 페이지 조회, 선택한 지역과 ETF를 집계합니다. 이 브라우저에 선택을 저장하며 통계 설정에서 바꿀 수 있습니다.</p>
+  <div class="choices"><button type="button" data-choice="deny">거부</button><button type="button" data-choice="allow">허용</button></div>
+</aside>
+<script>(() => {
+  "use strict";
+
+  const panel = document.getElementById("mu-analytics");
+  const settings = document.getElementById("mu-analytics-settings");
+  const measurementId = panel.dataset.measurementId;
+  const canonical = new URL(document.querySelector('link[rel="canonical"]').href);
+  const cookiePath = panel.dataset.sitePath;
+  if (location.origin !== canonical.origin || !location.pathname.startsWith(cookiePath)) return;
+
+  const preferenceKey = "mu-insight:analytics-v1";
+  const disabledFlag = "ga-disable-" + measurementId;
+  const cookiePrefix = "mu_insight";
+  const pageTitle = document.title;
+  const campaignParams = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"];
+  const query = new URL(location.href).searchParams;
+  for (const key of campaignParams) {
+    const value = query.get(key);
+    if (value && /^[\p{L}\p{N}_. -]{1,80}$/u.test(value)) canonical.searchParams.set(key, value);
+  }
+  const pageLocation = canonical.href;
+  const pageReferrer = document.referrer ? new URL(document.referrer).origin + "/" : "";
+  let allowed = false;
+  let installed = false;
+  let countedPage = false;
+  let selectedEtf;
+
+  function showPreferences(visible) {
+    panel.hidden = !visible;
+    settings.setAttribute("aria-expanded", String(visible));
+  }
+
+  function installTag() {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+    window.gtag("js", new Date());
+    window.gtag("config", measurementId, {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_prefix: cookiePrefix,
+      cookie_domain: location.hostname,
+      cookie_path: cookiePath,
+      page_title: pageTitle,
+      page_location: pageLocation,
+      page_referrer: pageReferrer,
+    });
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+    document.head.append(tag);
+    installed = true;
+  }
+
+  function event(name, parameters = {}) {
+    window.gtag("event", name, {
+      page_title: pageTitle,
+      page_location: pageLocation,
+      page_referrer: pageReferrer,
+      ...parameters,
+    });
+  }
+
+  function setAllowed(value) {
+    const previouslyAllowed = allowed;
+    allowed = value;
+    window[disabledFlag] = !allowed;
+    if (!allowed) {
+      if (!previouslyAllowed) return;
+      for (const entry of document.cookie.split(";")) {
+        const name = entry.split("=", 1)[0].trim();
+        if (name.startsWith(cookiePrefix + "_ga")) {
+          document.cookie = name + "=; Max-Age=0; Secure; Path=" + cookiePath + "; Domain=" + location.hostname;
+          document.cookie = name + "=; Max-Age=0; Secure; Path=" + cookiePath;
+        }
+      }
+      return;
+    }
+    if (previouslyAllowed) return;
+    if (!installed) installTag();
+    if (!countedPage) {
+      event("page_view");
+      countedPage = true;
+    }
+    if (selectedEtf) event("view_etf", selectedEtf);
+  }
+
+  settings.addEventListener("click", () => {
+    showPreferences(panel.hidden);
+    if (!panel.hidden) panel.querySelector("button").focus();
+  });
+  panel.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      showPreferences(false);
+      settings.focus();
+    }
+  });
+  for (const button of panel.querySelectorAll("[data-choice]")) {
+    button.addEventListener("click", () => {
+      const choice = button.dataset.choice;
+      try { localStorage.setItem(preferenceKey, choice); } catch { /* This tab still honors the choice. */ }
+      showPreferences(false);
+      setAllowed(choice === "allow");
+      settings.focus();
+    });
+  }
+  window.addEventListener("storage", e => {
+    if (e.key !== preferenceKey && e.key !== null) return;
+    setAllowed(e.newValue === "allow");
+    showPreferences(e.newValue === null);
+  });
+
+  window.muAnalytics = {
+    viewEtf(ticker, region, venue) {
+      selectedEtf = {mu_ticker: venue + ":" + ticker, mu_region: region};
+      if (allowed) event("view_etf", selectedEtf);
+    },
+  };
+
+  let preference;
+  try { preference = localStorage.getItem(preferenceKey); } catch { /* Start with collection off. */ }
+  setAllowed(preference === "allow");
+  showPreferences(preference !== "allow" && preference !== "deny");
+})();
+</script></body></html>

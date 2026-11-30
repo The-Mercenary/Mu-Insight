@@ -1,4 +1,4 @@
-# Mu Insight
+# Mu Insight by The Mercenary
 
 > 지역별 ETF·ETN에 영향을 주는 뉴스와 종목별 가격 전망을 확인하세요. 상승·하락 확률, 예상 가격 범위와 과거 검증 결과를 함께 제공합니다.
 
@@ -8,6 +8,10 @@
 - [ETF 전망과 모델 검증](https://themercenary.org/Mu-Insight/research.html): 자바스크립트 없이도 읽을 수 있는 종목별 전망 표, 발행일, 판정일, 모델별 비교 결과.
 - [모델 검증](https://themercenary.org/Mu-Insight/research.html#validation): 과거 데이터를 사용한 검증과 실제 발행된 전망의 평가.
 - [5년 전망](https://themercenary.org/Mu-Insight/research.html#five-year): 장기 전망의 발행 기준과 표본 수.
+- [KODEX 200 (069500) 전망과 백테스트](https://themercenary.org/Mu-Insight/etf/kodex-200.html)
+- [TQQQ 전망과 백테스트](https://themercenary.org/Mu-Insight/etf/tqqq.html)
+- [SQQQ 전망과 백테스트](https://themercenary.org/Mu-Insight/etf/sqqq.html)
+
 
 ## 수치 해석
 
